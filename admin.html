@@ -1,0 +1,157 @@
+<!-- Làng Toán © 2026 Hữu Trung (HTRUNG) | https://lang-toan.vercel.app -->
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Hữu Trung (HTRUNG)">
+<meta name="copyright" content="© 2026 Hữu Trung (HTRUNG) — Làng Toán (https://lang-toan.vercel.app)">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quản trị đề kiểm tra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=71">
+</head>
+<body class="admin">
+<div class="wrap">
+<div class="card" id="login" hidden>
+  <h2>Đăng nhập quản trị</h2>
+  <form id="loginForm">
+    <label>Email<input id="email" type="email" required autocomplete="username"></label>
+    <label>Mật khẩu<input id="pw" type="password" required autocomplete="current-password"></label>
+    <button class="btn go" style="flex:none">Đăng nhập</button>
+  </form>
+  <p class="err" id="loginErr"></p>
+  <p class="lt-credit">© 2026 <b>Hữu Trung (HTRUNG)</b> · Dự án gốc <a href="https://lang-toan.vercel.app" target="_blank" rel="noopener">Làng Toán</a></p>
+</div>
+
+<div id="app" hidden>
+  <div class="adm-bar">
+    <div class="adm-tabs" id="adminTabs" role="tablist" aria-label="Khu vực quản trị">
+      <button type="button" class="adm-tab" role="tab" data-tab="create" aria-selected="true">📝 Tạo đề</button>
+      <button type="button" class="adm-tab" role="tab" data-tab="exams" aria-selected="false">📚 Danh sách đề <span class="adm-cnt" id="cntExams">0</span></button>
+      <button type="button" class="adm-tab" role="tab" data-tab="students" aria-selected="false">👥 Học sinh đã đăng ký <span class="adm-cnt" id="cntStudents">0</span></button>
+    </div>
+    <button class="btn" id="logout">Đăng xuất</button>
+  </div>
+
+  <section class="adm-panel" id="tabCreate" role="tabpanel">
+    <div class="card">
+      <h2>Tạo đề mới</h2>
+      <form id="newForm">
+        <label>Tên đề<input id="eTitle" required maxlength="150" placeholder="Đề Toán 12 cuối HK1"></label>
+        <label>File PDF<input id="ePdf" type="file" accept="application/pdf" required></label>
+        <label>Khối (NPC)<select id="eGrade"><option>10</option><option>11</option><option selected>12</option></select></label>
+        <label>Ngày làm bài<input id="eDate" type="date" required></label>
+        <label>Thời gian làm bài (phút)<input id="eDur" type="number" min="0" max="600" value="90" style="width:120px" title="Điền 0 nếu không giới hạn thời gian"></label>
+        <label>Số câu Phần I (A–D)<input id="eMc" type="number" min="0" max="100" value="12" style="width:110px"></label>
+        <label>Số câu Phần II (Đ/S)<input id="eTf" type="number" min="0" max="100" value="4" style="width:110px"></label>
+        <label>Số câu Phần III (ngắn)<input id="eSa" type="number" min="0" max="100" value="6" style="width:110px"></label>
+        <label class="chk"><input id="eEssay" type="checkbox"> Có phần Tự luận (học sinh nộp ảnh chụp / file bài làm)</label>
+        <fieldset class="keybox"><legend>Đáp án (chấm tự động; bỏ trống cả phần này thì đề không chấm)</legend><div id="keyGrid" class="kg"></div></fieldset>
+        <button class="btn go" id="eBtn" style="flex:none">Tạo đề</button>
+      </form>
+      <p class="err" id="newErr"></p>
+      <p class="msg adm-ok" id="newOk" hidden></p>
+    </div>
+  </section>
+
+  <section class="adm-panel" id="tabExams" role="tabpanel" hidden>
+    <div class="card">
+      <h2>Danh sách đề</h2>
+      <div class="adm-fbar" id="examFilters">
+        <div class="adm-frow"><span class="adm-flbl">Năm</span><div id="yearTabs" class="daytabs adm-subtabs" role="tablist" aria-label="Lọc đề theo năm"></div></div>
+        <div class="adm-frow"><span class="adm-flbl">Tháng</span><div id="monthTabs" class="daytabs adm-subtabs" role="tablist" aria-label="Lọc đề theo tháng"></div></div>
+        <div class="adm-frow"><span class="adm-flbl">Khối</span><div id="gradeTabs" class="daytabs adm-subtabs" role="tablist" aria-label="Lọc đề theo khối"></div></div>
+      </div>
+      <div id="list"></div>
+    </div>
+
+    <div class="card" id="keyCard" hidden>
+      <h2 id="keyTitle">Đáp án</h2>
+      <p class="msg">Đổi đáp án chỉ áp dụng cho bài nộp từ bây giờ, bài đã nộp giữ nguyên điểm.</p>
+      <div id="kGrid" class="kg"></div>
+      <div class="act"><button class="btn go" id="kSave">Lưu đáp án</button><button class="btn" id="kClose">Đóng</button></div>
+      <p class="err" id="kErr"></p>
+    </div>
+
+    <div class="card" id="subs" hidden>
+      <h2 id="subsTitle"></h2>
+      <div class="act" style="margin:0 0 10px"><button class="btn" id="csv" style="flex:none">Tải CSV</button></div>
+      <div class="tblw" id="subsTbl"></div>
+    </div>
+
+    <div class="card" id="attCard" hidden>
+      <h2 id="attTitle">Chi tiết bài nộp</h2>
+      <p class="msg" id="attInfo"></p>
+      <div id="attAnswers" class="attans"></div>
+      <h3 class="atthd">Hình ảnh / File bài làm học sinh nộp</h3>
+      <div class="attgrid" id="attGrid"></div>
+      <div class="tatt-wrap" id="tAttWrap">
+        <div class="tatt-hd">
+          <h3 class="atthd" style="margin:0">Ảnh / File giáo viên đã chấm &amp; chỉnh sửa</h3>
+          <input id="tAttIn" type="file" accept="image/*,.pdf" multiple hidden>
+          <button type="button" class="btn sm" id="tAttPick">📤 Tải lên ảnh/file đã chấm</button>
+        </div>
+        <p class="err" id="tAttErr"></p>
+        <div class="attgrid" id="tAttGrid"></div>
+      </div>
+      <div class="attgrade" id="attGrade"></div>
+      <div class="act"><button class="btn" id="attClose" style="flex:none">Đóng xem bài</button></div>
+    </div>
+  </section>
+
+  <section class="adm-panel" id="tabStudents" role="tabpanel" hidden>
+    <div class="card">
+      <h2 id="stuTitle">Học sinh đã đăng ký</h2>
+      <div class="tblw" id="stuTbl"></div>
+    </div>
+  </section>
+</div>
+</div>
+
+<!-- Hộp thoại vẽ / ghi chú chấm bài trực tiếp lên ảnh học sinh nộp -->
+<div class="ann-modal" id="annModal" hidden>
+  <div class="ann-box">
+    <div class="ann-bar">
+      <b id="annTitle">Chấm bài trên ảnh</b>
+      <div class="ann-tools">
+        <button type="button" class="btn sm ann-t on" data-tool="pen" data-color="#e11d48">🔴 Bút đỏ</button>
+        <button type="button" class="btn sm ann-t" data-tool="pen" data-color="#2563eb">🔵 Bút xanh</button>
+        <button type="button" class="btn sm ann-t" data-tool="text" data-color="#e11d48">🔤 Gõ chữ</button>
+        <label class="ann-sz">Nét <input type="range" id="annSize" min="2" max="14" value="4"></label>
+        <button type="button" class="btn sm" id="annUndo">↩ Hoàn tác</button>
+        <button type="button" class="btn sm" id="annClear">🗑 Xóa nét</button>
+      </div>
+      <div class="ann-acts">
+        <button type="button" class="btn sm go" id="annSave">💾 Lưu ảnh đã chấm</button>
+        <button type="button" class="btn sm" id="annClose">Đóng</button>
+      </div>
+    </div>
+    <p class="ann-tip" id="annTip">Kéo chuột/tay để vẽ nét chấm. Chọn "Gõ chữ" rồi bấm vào vị trí cần ghi chú trên ảnh.</p>
+    <div class="ann-stage"><canvas id="annCanvas"></canvas></div>
+    <p class="err" id="annErr"></p>
+  </div>
+</div>
+<!-- Hộp thoại xác nhận xóa tài khoản học sinh (bắt buộc nhập mật khẩu quản trị) -->
+<div class="ann-modal" id="delStuModal" hidden>
+  <div class="card del-box" role="dialog" aria-modal="true" aria-labelledby="delStuTitle">
+    <h2 id="delStuTitle" style="color:var(--red)">⚠️ Xác nhận xóa tài khoản</h2>
+    <p id="delStuInfo" style="margin:6px 0 10px"></p>
+    <form id="delStuForm">
+      <label class="chk" style="margin:0 0 10px"><input type="checkbox" id="delStuSubs" checked> Xóa luôn các bài nộp &amp; ảnh/file đính kèm của tài khoản này</label>
+      <label style="width:100%">Nhập mật khẩu tài khoản quản trị (<b>admin</b>) để xác nhận
+        <input id="delStuPw" type="password" required autocomplete="current-password" placeholder="Nhập mật khẩu tài khoản quản trị">
+      </label>
+      <p class="err" id="delStuErr" role="alert"></p>
+      <div class="act" style="width:100%">
+        <button type="button" class="btn" id="delStuCancel">Hủy</button>
+        <button type="submit" class="btn danger" id="delStuGo">Xóa vĩnh viễn</button>
+      </div>
+    </form>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="admin.js?v=13"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+LÀNG TOÁN — THÔNG TIN BẢN QUYỀN & TÁC GIẢ GỐC (PUBLIC EDITION)
+================================================================
+
+- Tên dự án: Làng Toán
+- Tác giả gốc & Người khởi tạo: Hữu Trung (HTRUNG)
+- Trang web chính thức (Live Production): https://lang-toan.vercel.app
+- Năm phát hành đầu tiên: 2026
+- Giấy phép mã nguồn: MIT License (xem file LICENSE)
+
+QUY ĐỊNH GHI CÔNG TÁC GIẢ (ATTRIBUTION):
+Khi tham khảo, học tập, fork, chỉnh sửa hoặc xây dựng lại hệ thống dựa trên
+mã nguồn, kiến trúc bản đồ 2D pixel-art, luồng thi/chấm điểm hoặc giao diện
+của Làng Toán, vui lòng giữ nguyên dòng ghi nhận bản quyền tác giả gốc:
+
+  "Dựa trên dự án gốc Làng Toán của Hữu Trung (HTRUNG) — https://lang-toan.vercel.app"
+
+GHI CÔNG TÀI NGUYÊN BÊN THỨ BA:
+1. Bộ tileset nông trại & địa hình trong `assets/lpc/`: Liberated Pixel Cup (LPC),
+   giấy phép kép CC-BY-SA 3.0 / GNU GPL 3.0 (chi tiết tại `assets/lpc/CREDITS.txt`).
+2. PDF.js (Mozilla) & @supabase/supabase-js (Supabase) được tải qua CDN.

@@ -1,0 +1,9 @@
+{
+  "name": "Làng Toán",
+  "short_name": "Làng Toán",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1a1635",
+  "theme_color": "#1a1635",
+  "orientation": "any"
+}

@@ -1,0 +1,38 @@
+<!-- Làng Toán © 2026 Hữu Trung (HTRUNG) | https://lang-toan.vercel.app -->
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Hữu Trung (HTRUNG)">
+<meta name="copyright" content="© 2026 Hữu Trung (HTRUNG) — Làng Toán (https://lang-toan.vercel.app)">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Làng Toán">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1a1635">
+<link rel="manifest" href="manifest.json">
+<title>Làng Toán</title>
+<script>
+// Link cũ dạng /?exam=... đi thẳng tới trang làm bài
+(() => {
+  const exam = new URLSearchParams(location.search).get("exam");
+  if (exam) location.replace("lam-bai/?exam=" + encodeURIComponent(exam));
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=73">
+</head>
+<body class="lobby">
+<canvas id="game" tabindex="0" aria-label="Làng Toán. Dùng phím W A S D hoặc mũi tên để đi, đến gần NPC rồi nhấn F để nói chuyện. Nút Danh sách đề mở thẳng danh sách đề."></canvas>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="cam-tu.js"></script>
+<script src="coin.js"></script>
+<script src="audio.js?v=1"></script>
+<script src="online.js?v=42"></script>
+<script src="lobby.js?v=51"></script>
+<script type="module" src="game.js?v=116"></script>
+</body>
+</html>

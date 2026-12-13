@@ -1,0 +1,59 @@
+<!-- Làng Toán © 2026 Hữu Trung (HTRUNG) | https://lang-toan.vercel.app -->
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Hữu Trung (HTRUNG)">
+<meta name="copyright" content="© 2026 Hữu Trung (HTRUNG) — Làng Toán (https://lang-toan.vercel.app)">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Làm bài kiểm tra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=46">
+</head>
+<body>
+<div class="wrap wide">
+<header class="paper">
+  <h1 id="title">Đang tải đề…</h1>
+  <p class="whoami" id="who"></p>
+</header>
+<div class="bar">
+  <a href="../" class="back" id="backVillage">← Về làng</a>
+  <span>Đã tô <b id="cnt">0</b>/<span id="tot">0</span> ô</span>
+  <div class="prog"><i id="pg"></i></div>
+  <div class="timer-box" id="timerBox" hidden>
+    <span class="timer-pill" id="timerVal" title="Thời gian sẽ tự tạm dừng khi em thoát trang hoặc chuyển tab">⏱ --:--</span>
+    <button type="button" class="btn sm timer-btn" id="pauseBtn" title="Tạm dừng / tiếp tục tính giờ">⏸ Tạm dừng</button>
+  </div>
+  <a href="#sheet" style="color:var(--blue)">Phiếu trả lời</a>
+</div>
+<div class="pause-banner" id="pauseBanner" hidden role="status"></div>
+<div class="layout">
+  <section class="doc">
+    <div class="tools" id="tools" role="toolbar" aria-label="Bút nháp trên đề"></div>
+    <main id="pdf"><p class="msg">Đang tải đề…</p></main>
+  </section>
+  <aside class="sheet" id="sheet">
+    <h2 id="sheetTitle">Phiếu trả lời</h2>
+    <p id="sheetSub">Tô kín một ô tròn cho mỗi câu</p>
+    <div id="rows"></div>
+    <div class="upload-box" id="uploadBox">
+      <h4 id="uploadTitle">NỘP ẢNH CHỤP / FILE BÀI LÀM</h4>
+      <p class="upnote" id="uploadNote">Làm ngoài vở/nháp rồi chụp ảnh hoặc chọn file (PDF, Word) gửi thầy/cô chấm sau.</p>
+      <input id="fileIn" type="file" accept="image/*,.pdf,.doc,.docx" multiple hidden>
+      <button type="button" class="btn upbtn" id="pickFiles">📷 Chọn ảnh / File bài làm</button>
+      <div class="upfiles" id="fileList"></div>
+      <p class="err" id="upErr" role="alert"></p>
+    </div>
+    <div class="act"><button class="btn" id="reset">Xóa bài làm</button><button class="btn go" id="submit">Nộp bài</button></div>
+  </aside>
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="../config.js"></script>
+<script src="../coin.js"></script>
+<script src="ve.js?v=2"></script>
+<script src="../student.js?v=9"></script>
+</body>
+</html>

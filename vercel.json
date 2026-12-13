@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/", "has": [{ "type": "host", "value": "adminupdelangtoan.vercel.app" }], "destination": "/admin.html", "permanent": false }
+  ],
+  "rewrites": [{ "source": "/admin", "destination": "/admin.html" }]
+}

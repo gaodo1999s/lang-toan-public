@@ -1,0 +1,17 @@
+Hình nền nông trại trong thư mục này lấy từ bộ Liberated Pixel Cup (LPC), giấy phép kép
+CC-BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/) và GNU GPL 3.0 (https://www.gnu.org/licenses/gpl-3.0.html).
+Các ảnh ở đây giữ nguyên, chỉ đổi tên file. Theo CC-BY-SA, ai dùng lại các ảnh này cũng phải ghi công và giữ cùng giấy phép.
+
+plants.png, farm.png, soil.png, fence.png
+  = plants.png, farming_fishing.png, plowed_soil.png, fence.png trong
+  "[LPC] Farming tilesets, magic animations and UI elements" của Daniel Eddeland
+  https://opengameart.org/content/lpc-farming-tilesets-magic-animations-and-ui-elements
+
+terrain.png, base.png
+  = terrain_atlas.png, base_out_atlas.png trong "LPC Tile Atlas"
+  https://opengameart.org/content/lpc-tile-atlas
+  Tác giả: Lanea Zimmerman (Sharm), Daniel Eddeland, Casper Nilsson, Johann Charlot,
+  Skyler Robert Colladay, Stephen Challener (Redshrike), Charles Sanchez (CharlesGabriel),
+  Manuel Riecke (MrBeast), Daniel Armstrong (HughSpectrum).
+
+Nhân vật, mái nhà, giếng nước được vẽ bằng code trong game.js (không thuộc bộ LPC).

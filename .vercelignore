@@ -1,0 +1,11 @@
+# Chỉ đưa lên những gì trang web cần (Vercel đọc file này khi deploy)
+*.zip
+app.py
+supabase
+schema.sql
+README.md
+AGENTS.md
+.claude
+.agents
+pixelfx
+pixelcore
